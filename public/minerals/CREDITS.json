@@ -1,0 +1,93 @@
+{
+  "gemstones": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Gemstone",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Cardinal_gems.png"
+  },
+  "quartz": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Quartz",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Quartz_Br\u00e9sil.jpg"
+  },
+  "feldspar": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Feldspar",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Feldspar_diversity.png"
+  },
+  "mica": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Mica",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Mica_(6911818878).jpg"
+  },
+  "soapstone": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Soapstone",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Mine_Broughton._Vue_g\u00e9n\u00e9rale.jpg"
+  },
+  "chromite": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Chromite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Chromite-201529.jpg"
+  },
+  "barite": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Baryte",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Barite_-_Cerro_Warihuyn,_Miraflores,_Huamalies,_Huanuco,_Peru.jpg"
+  },
+  "limestone": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Limestone",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:ElTorcal0408.jpg"
+  },
+  "dolomite": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Dolomite_(rock)",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:7092_pieskovna_Dolinka_pri_Hradisti_pod_Vratnom_dolomit.JPG"
+  },
+  "coal": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Coal",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Bituminous_Coal.JPG"
+  },
+  "china-clay": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Kaolinite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Kaolinite_from_Twiggs_County_in_Georgia_in_USA.jpg"
+  },
+  "fire-clay": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Fire_clay",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Fornello_inv.3916_IF_77656.jpg"
+  },
+  "iron-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Iron_ore",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:HematitaEZ.jpg"
+  },
+  "manganese-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Pyrolusite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Pyrolusite_-_USGS_ID_Stose,_GW_1425.jpg"
+  },
+  "aluminium-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Bauxite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Bauxite_h\u00e9rault.JPG"
+  },
+  "copper-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Chalcopyrite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Chalcopyrite-199453.jpg"
+  },
+  "lead-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Galena",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Galena_-_Huallanca,_Bologesi,_Ancash,_Peru.jpg"
+  },
+  "zinc-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Sphalerite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Sphalerite_-_Creede,_Mineral_County,_Colorado,_USA.jpg"
+  },
+  "silver-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Argentite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Argentite.jpg"
+  },
+  "gold-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Gold",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Gold-crystals.jpg"
+  },
+  "phosphatic-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Phosphorite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Peloidal_phosphorite_Phosphoria_Formation_Simplot_Mine_Idaho.jpg"
+  },
+  "titanium-ore": {
+    "wikipedia_article": "https://en.wikipedia.org/wiki/Ilmenite",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Ilmenite-155036.jpg"
+  },
+  "lignite": {
+    "commons_file": "https://commons.wikimedia.org/wiki/File:Lignite_Klingenberg.jpg"
+  }
+}

@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
+/* Deep blue + white — keep class names, swap values */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --geo-stone: #f5f8fc;
+  --geo-stone-deep: #e8eef6;
+  --geo-card: #ffffff;
+  --geo-obsidian: #0b1f3a;
+  --geo-charcoal: #132a4a;
+  --geo-teal: #1a4f8b;
+  --geo-teal-dark: #103070;
+  --geo-teal-light: #d6e4f7;
+  --geo-teal-tint: #eef4fb;
+  --geo-ochre: #2563eb;
+  --geo-ochre-hover: #1d4ed8;
+  --geo-ochre-light: #dbeafe;
+  --geo-ochre-text: #1e3a8a;
+  --geo-rule: #c9d7ea;
+  --geo-muted: #5b6b82;
+  --background: var(--geo-stone);
+  --foreground: var(--geo-obsidian);
+  --shadow-arch: 0 12px 28px -8px rgba(11, 31, 58, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-geo-stone: var(--geo-stone);
+  --color-geo-stone-deep: var(--geo-stone-deep);
+  --color-geo-card: var(--geo-card);
+  --color-geo-obsidian: var(--geo-obsidian);
+  --color-geo-charcoal: var(--geo-charcoal);
+  --color-geo-teal: var(--geo-teal);
+  --color-geo-teal-dark: var(--geo-teal-dark);
+  --color-geo-teal-light: var(--geo-teal-light);
+  --color-geo-teal-tint: var(--geo-teal-tint);
+  --color-geo-ochre: var(--geo-ochre);
+  --color-geo-ochre-hover: var(--geo-ochre-hover);
+  --color-geo-ochre-light: var(--geo-ochre-light);
+  --color-geo-ochre-text: var(--geo-ochre-text);
+  --color-geo-rule: var(--geo-rule);
+  --color-geo-muted: var(--geo-muted);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --shadow-soft: var(--shadow-arch);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+section[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.topo-canvas {
+  background-color: var(--geo-stone);
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  position: relative;
+}
+
+.arch-card {
+  background-color: var(--geo-card);
+  border: 1px solid var(--geo-rule);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.arch-card:hover {
+  border-color: var(--geo-teal);
+  box-shadow: var(--shadow-arch);
+  transform: translateY(-2px);
+}
+
+@keyframes revealFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: revealFade 0.25s ease forwards;
+}
+
+::selection {
+  background: var(--geo-teal);
+  color: white;
 }
