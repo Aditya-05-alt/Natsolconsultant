@@ -7,6 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import AssetSlot from "@/components/AssetSlot";
 import ClientCarousel from "@/components/ClientCarousel";
+import ContactForm from "@/components/ContactForm";
 import DivisionExplorer from "@/components/DivisionExplorer";
 import GlobalOpsCard from "@/components/GlobalOpsCard";
 import LeadershipBoard from "@/components/LeadershipBoard";
@@ -20,37 +21,12 @@ import { company } from "@/content/company";
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 const photos = company.assets.photos;
 
-function SectionHead({
-  index,
-  title,
-  aside,
-  lead,
-}: {
-  index: string;
-  title: string;
-  aside?: string;
-  lead?: string;
-}) {
+function SectionHead({ title }: { title: string }) {
   return (
-    <div className="mb-10 flex flex-col justify-between gap-4 border-b border-geo-rule pb-8 md:flex-row md:items-end">
-      <div>
-        <span className="font-mono text-xs font-bold uppercase tracking-widest text-geo-teal">
-          {index}
-        </span>
-        <h2 className="mt-2 text-2xl font-bold text-geo-obsidian sm:text-4xl">
-          {title}
-        </h2>
-        {lead && (
-          <p className="mt-2 max-w-2xl text-sm text-geo-muted sm:text-base">
-            {lead}
-          </p>
-        )}
-      </div>
-      {aside && (
-        <span className="border border-geo-rule bg-geo-stone px-3 py-1.5 font-mono text-xs text-geo-muted">
-          {aside}
-        </span>
-      )}
+    <div className="mb-5 border-b border-geo-rule pb-3">
+      <h2 className="text-2xl font-bold text-geo-obsidian sm:text-3xl">
+        {title}
+      </h2>
     </div>
   );
 }
@@ -200,14 +176,10 @@ export default function Home() {
       {/* ABOUT */}
       <section
         id="about"
-        className="border-b border-geo-rule bg-white py-16 lg:py-24"
+        className="border-b border-geo-rule bg-white py-10 lg:py-14"
       >
         <div className={wrap}>
-          <SectionHead
-            index="Institutional Profile & Empanelments"
-            title="Scientific Pedigree & Statutory Authorizations"
-            aside="REG: MSME GOVT. OF INDIA • ISO 9001:2015"
-          />
+          <SectionHead title="About" />
 
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="arch-card flex flex-col justify-between space-y-6 p-6 sm:p-8 lg:col-span-7">
@@ -248,20 +220,17 @@ export default function Home() {
                 />
               </div>
 
-              <div className="grid gap-3 border-t border-geo-rule pt-4 sm:grid-cols-2">
-                {company.empanelment.map((e, i) => (
-                  <div
-                    key={e}
-                    className="border border-geo-rule bg-geo-stone p-3.5"
-                  >
-                    <div className="font-mono text-[10px] font-bold uppercase text-geo-ochre">
-                      State Empanelment {i === 0 ? "I" : "II"}
-                    </div>
-                    <div className="mt-1 text-xs font-bold text-geo-obsidian sm:text-sm">
-                      {e}
-                    </div>
+              <div className="border-t border-geo-rule pt-4">
+                <div className="border border-geo-rule bg-geo-stone p-4 sm:p-5">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-geo-ochre">
+                    Empanelment
                   </div>
-                ))}
+                  <p className="mt-2 text-sm font-semibold leading-relaxed text-geo-obsidian sm:text-base">
+                    We are empanelled with{" "}
+                    {company.empanelment[0]} and also with{" "}
+                    {company.empanelment[1]}.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -302,18 +271,10 @@ export default function Home() {
       {/* CAPABILITIES */}
       <section
         id="capabilities"
-        className="border-b border-geo-rule bg-geo-stone py-16 lg:py-24"
+        className="border-b border-geo-rule bg-geo-stone py-10 lg:py-14"
       >
         <div className={wrap}>
-          <div className="mb-10">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-geo-teal">
-              Technical Capabilities &amp; Divisions
-            </span>
-            <h2 className="mt-2 text-2xl font-bold text-geo-obsidian sm:text-4xl">
-              {company.services.length} Core Service Pillars &amp; Dual Operating
-              Divisions
-            </h2>
-          </div>
+          <SectionHead title="Capabilities" />
 
           <ServiceFlowDiagram />
 
@@ -324,14 +285,10 @@ export default function Home() {
       {/* MINERALS */}
       <section
         id="minerals"
-        className="border-b border-geo-rule bg-white py-16 lg:py-24"
+        className="border-b border-geo-rule bg-white py-10 lg:py-14"
       >
         <div className={wrap}>
-          <SectionHead
-            index="Multi-Commodity Geological Experience"
-            title={`Mineral & Commodity Index (${company.minerals.length} Commodities)`}
-            lead="Periodic-style technical index of energy fuels, metallic ores, precious gemstones, and industrial minerals explored and evaluated by Natsol Consultant."
-          />
+          <SectionHead title="Minerals" />
           <MineralSlider />
         </div>
       </section>
@@ -339,28 +296,10 @@ export default function Home() {
       {/* TRACK RECORD */}
       <section
         id="track-record"
-        className="border-b border-geo-rule bg-geo-stone py-16 lg:py-24"
+        className="border-b border-geo-rule bg-geo-stone py-10 lg:py-14"
       >
         <div className={wrap}>
-          <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-geo-teal">
-                Cross-Border Execution Ledger
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-geo-obsidian sm:text-4xl">
-                International Projects Ledger (
-                {company.internationalProjects.length} Assignments)
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-geo-muted sm:text-base">
-                Filter by jurisdiction or search by mineral commodity and client
-                across{" "}
-                <strong className="text-geo-obsidian">
-                  Indonesia, Oman, Morocco, Peru, Zambia, and Tanzania
-                </strong>
-                .
-              </p>
-            </div>
-          </div>
+          <SectionHead title="Global Track Record" />
           <ProjectLedger />
         </div>
       </section>
@@ -368,7 +307,7 @@ export default function Home() {
       {/* LEADERSHIP */}
       <section
         id="leadership"
-        className="border-b border-geo-rule bg-white py-16 lg:py-24"
+        className="border-b border-geo-rule bg-white pt-6 pb-8 lg:pt-8 lg:pb-10"
       >
         <div className={wrap}>
           <LeadershipBoard />
@@ -378,30 +317,19 @@ export default function Home() {
       {/* CLIENTS */}
       <section
         id="clients"
-        className="border-b border-geo-rule bg-geo-stone pt-16 pb-10 lg:pt-24 lg:pb-12"
+        className="border-b border-geo-rule bg-geo-stone pt-6 pb-10 lg:pt-8 lg:pb-12"
       >
         <div className={wrap}>
-          <SectionHead
-            index="Institutional & Industrial Trust"
-            title={`Esteemed Clientele Wall (${company.clients.length} Organizations)`}
-            lead="Serving state mineral development corporations, government departments, academic institutions, international exploration companies, and major Indian steel & mining enterprises."
-          />
+          <SectionHead title="Clients" />
 
           <ClientCarousel />
         </div>
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="bg-white pt-10 pb-12 lg:pt-12 lg:pb-14">
+      <section id="contact" className="bg-white py-10 lg:py-14">
         <div className={wrap}>
-          <div className="mb-8">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-geo-teal">
-              Kolkata Headquarters &amp; Consultation Desk
-            </span>
-            <h2 className="mt-2 text-2xl font-bold text-geo-obsidian sm:text-4xl">
-              Initiate a Geological, Mining or Training Engagement
-            </h2>
-          </div>
+          <SectionHead title="Contact" />
 
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
@@ -488,82 +416,7 @@ export default function Home() {
               </div>
             </div>
 
-            <form className="arch-card space-y-4 p-6 sm:p-8 lg:col-span-7 lg:p-10">
-              <div className="mb-2 border-b border-geo-rule pb-5">
-                <h3 className="text-xl font-bold text-geo-obsidian sm:text-2xl">
-                  Technical Consultation &amp; Proposal Form
-                </h3>
-                <p className="mt-1 text-sm text-geo-muted">
-                  Specify your division, commodity, or training requirement for
-                  prompt review by our Kolkata technical desk.
-                </p>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-xs font-bold uppercase text-geo-obsidian">
-                    Full Name *
-                  </span>
-                  <input
-                    type="text"
-                    placeholder="Dr. / Mr. / Ms. Full Name"
-                    className="w-full border border-geo-rule bg-geo-stone px-4 py-3 text-sm focus:border-geo-teal focus:bg-white focus:outline-none"
-                  />
-                </label>
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-xs font-bold uppercase text-geo-obsidian">
-                    Organization *
-                  </span>
-                  <input
-                    type="text"
-                    placeholder="Mining Company / Govt. Dept"
-                    className="w-full border border-geo-rule bg-geo-stone px-4 py-3 text-sm focus:border-geo-teal focus:bg-white focus:outline-none"
-                  />
-                </label>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-xs font-bold uppercase text-geo-obsidian">
-                    Email *
-                  </span>
-                  <input
-                    type="email"
-                    placeholder="official@organization.com"
-                    className="w-full border border-geo-rule bg-geo-stone px-4 py-3 text-sm focus:border-geo-teal focus:bg-white focus:outline-none"
-                  />
-                </label>
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-xs font-bold uppercase text-geo-obsidian">
-                    Phone *
-                  </span>
-                  <input
-                    type="tel"
-                    placeholder="+91 98312 XXXXX"
-                    className="w-full border border-geo-rule bg-geo-stone px-4 py-3 text-sm focus:border-geo-teal focus:bg-white focus:outline-none"
-                  />
-                </label>
-              </div>
-
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-xs font-bold uppercase text-geo-obsidian">
-                  Technical Brief *
-                </span>
-                <textarea
-                  rows={4}
-                  placeholder="Outline your exploration stage, drilling meterage, RQP report requirement, or Geo-Python batch inquiry..."
-                  className="w-full border border-geo-rule bg-geo-stone px-4 py-3 text-sm focus:border-geo-teal focus:bg-white focus:outline-none"
-                />
-              </label>
-
-              <button
-                type="button"
-                className="flex w-full items-center justify-center gap-2 bg-geo-ochre px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-geo-ochre-hover sm:text-sm"
-              >
-                Transmit Inquiry to Natsol Desk
-                <FontAwesomeIcon icon={faArrowRight} className="size-4" />
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </div>
       </section>

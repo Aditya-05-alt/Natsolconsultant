@@ -9,6 +9,7 @@ import { company } from "@/content/company";
 export default function LeadershipBoard() {
   const [mgmtOpen, setMgmtOpen] = useState(false);
   const [advOpen, setAdvOpen] = useState(false);
+  const [mineralsOpen, setMineralsOpen] = useState(false);
 
   const { management, advisors } = company;
   const leaders = [
@@ -16,29 +17,29 @@ export default function LeadershipBoard() {
     management.ceo,
     ...management.team,
   ];
+  const minerals = management.chairman.expertiseMinerals;
+  const visibleMinerals = minerals.slice(0, 8);
+  const hiddenMinerals = minerals.slice(8);
 
   return (
     <div className="border border-geo-rule bg-white">
       <div className="px-5 py-5 sm:px-6 sm:py-6">
-        <span className="font-mono text-xs font-bold uppercase tracking-widest text-geo-teal">
-          Governance &amp; Technical Authority
-        </span>
-        <h2 className="mt-1.5 text-2xl font-bold text-geo-obsidian sm:text-3xl lg:text-4xl">
-          Executive Management &amp; Senior Advisory Board
+        <h2 className="text-2xl font-bold text-geo-obsidian sm:text-3xl lg:text-4xl">
+          Leadership &amp; Advisors
         </h2>
       </div>
 
-      <div className="space-y-6 border-t border-geo-rule px-5 py-6 sm:px-6 sm:py-8">
+      <div className="space-y-6 border-t border-geo-rule px-5 py-5 sm:px-6 sm:py-6">
             {/* MD / Founder — centered image + info */}
             <div className="border border-geo-rule bg-geo-stone/40 p-5 sm:p-7">
               <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
-                <div className="relative aspect-[4/5] w-44 shrink-0 overflow-hidden border border-geo-rule bg-white sm:w-52">
+                <div className="relative aspect-[3/4] w-56 shrink-0 overflow-hidden border border-geo-rule bg-white sm:w-64 md:w-72 lg:w-80">
                   <Image
                     src={management.chairman.photo}
                     alt={management.chairman.name}
                     fill
-                    sizes="208px"
-                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 256px, 320px"
+                    className="object-cover object-center"
                     priority
                   />
                 </div>
@@ -61,6 +62,60 @@ export default function LeadershipBoard() {
                   <p className="mt-4 text-sm leading-relaxed text-geo-muted sm:text-base">
                     {management.chairman.bio}
                   </p>
+                  <div className="mt-5 border-t border-geo-rule pt-4 text-left">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-geo-teal">
+                      Global Mining Expertise
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-geo-muted">
+                      {management.chairman.expertise}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {visibleMinerals.map((mineral) => (
+                        <span
+                          key={mineral}
+                          className="border border-geo-rule bg-white px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-geo-obsidian"
+                        >
+                          {mineral}
+                        </span>
+                      ))}
+                      {hiddenMinerals.length > 0 && (
+                        <button
+                          type="button"
+                          aria-expanded={mineralsOpen}
+                          onClick={() => setMineralsOpen((v) => !v)}
+                          className="inline-flex items-center gap-1 border border-geo-rule bg-geo-teal-tint px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-geo-teal transition-colors hover:border-geo-teal"
+                        >
+                          {mineralsOpen ? "Show less" : "& more"}
+                          <FontAwesomeIcon
+                            icon={faChevronDown}
+                            className={[
+                              "size-2.5 transition-transform duration-300",
+                              mineralsOpen ? "rotate-180" : "",
+                            ].join(" ")}
+                          />
+                        </button>
+                      )}
+                    </div>
+                    <div
+                      className={[
+                        "grid transition-[grid-template-rows] duration-300 ease-in-out",
+                        mineralsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                      ].join(" ")}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {hiddenMinerals.map((mineral) => (
+                            <span
+                              key={mineral}
+                              className="border border-geo-rule bg-white px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-geo-obsidian"
+                            >
+                              {mineral}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
